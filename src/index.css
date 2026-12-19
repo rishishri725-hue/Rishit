@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  :root {
+    --gender-accent: #10b981;
+    --gender-accent-hover: #059669;
+    --gender-accent-light: #34d399;
+    --gender-glow: rgba(16, 185, 129, 0.12);
+    --gender-tag-bg: rgba(16, 185, 129, 0.08);
+  }
+
+  [data-gender="boy"] {
+    --gender-accent: #0284c7;
+    --gender-accent-hover: #0369a1;
+    --gender-accent-light: #38bdf8;
+    --gender-glow: rgba(2, 132, 199, 0.14);
+    --gender-tag-bg: rgba(2, 132, 199, 0.08);
+  }
+
+  [data-gender="girl"] {
+    --gender-accent: #e11d48;
+    --gender-accent-hover: #be123c;
+    --gender-accent-light: #fb7185;
+    --gender-glow: rgba(225, 29, 72, 0.14);
+    --gender-tag-bg: rgba(225, 29, 72, 0.08);
+  }
+
+  * {
+    border-color: var(--color-zinc-200);
+  }
+  .dark * {
+    border-color: var(--color-zinc-800);
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Glassmorphism subtle surface helpers */
+.glass-panel {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.35);
+}
+
+/* Subtle smooth pulse for running timer */
+@keyframes timer-glow {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.animate-timer-glow {
+  animation: timer-glow 3s ease-in-out infinite;
+}

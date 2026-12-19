@@ -1,0 +1,6 @@
+{
+  "name": "Rishitrack",
+  "description": "Sophisticated daily target tracking and productivity management with elegant day navigation and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
